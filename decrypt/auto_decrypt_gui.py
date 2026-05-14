@@ -22,7 +22,6 @@ import os
 import sys
 import glob
 import time
-import shutil
 import argparse
 from pathlib import Path
 
@@ -77,11 +76,11 @@ class WeChatDecryptor:
             for w in app.windows():
                 try:
                     w.send_message(WM_CLOSE)
-                except:
+                except Exception:
                     pass
             time.sleep(1)
             print("已关闭之前的实例")
-        except:
+        except Exception:
             pass
 
     def ensure_output_dir(self):
@@ -215,8 +214,8 @@ class WeChatDecryptor:
         packages = self.get_all_packages()
 
         if not packages:
-            print(f"❌ 未找到任何小程序包")
-            print(f"   请确保已在PC微信中打开过小程序")
+            print("❌ 未找到任何小程序包")
+            print("   请确保已在PC微信中打开过小程序")
             print(f"   缓存目录: {self.applet_dir}")
             return [], []
 
@@ -284,9 +283,9 @@ class WeChatDecryptor:
             for w in app.windows():
                 try:
                     w.send_message(WM_CLOSE)
-                except:
+                except Exception:
                     pass
-        except:
+        except Exception:
             pass
 
     def _print_summary(self):
@@ -299,12 +298,12 @@ class WeChatDecryptor:
         print(f"失败: {len(self.failed)}/{total}")
 
         if self.success:
-            print(f"\n✅ 成功解密的小程序:")
+            print("\n✅ 成功解密的小程序:")
             for appid, size in self.success:
                 print(f"   • {appid} ({size:,} bytes)")
 
         if self.failed:
-            print(f"\n❌ 解密失败的小程序:")
+            print("\n❌ 解密失败的小程序:")
             for appid in self.failed:
                 print(f"   • {appid}")
 

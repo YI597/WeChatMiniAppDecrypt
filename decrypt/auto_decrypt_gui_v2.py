@@ -23,7 +23,6 @@ import os
 import sys
 import glob
 import time
-import shutil
 import argparse
 import logging
 from pathlib import Path
@@ -102,7 +101,7 @@ class WeChatDecryptorV2:
         self.failed = []
         self.skipped = []
 
-        logging.info(f"解密器初始化完成")
+        logging.info("解密器初始化完成")
         logging.info(f"  - 解密工具: {self.unpack_app}")
         logging.info(f"  - 小程序目录: {self.applet_dir}")
         logging.info(f"  - 输出目录: {self.output_dir}")
@@ -173,10 +172,10 @@ class WeChatDecryptorV2:
                 try:
                     w.send_message(WM_CLOSE)
                     logging.info("已关闭之前的实例")
-                except:
+                except Exception:
                     pass
             time.sleep(1)
-        except:
+        except Exception:
             logging.debug("没有发现已存在的实例")
 
     def ensure_output_dir(self):
@@ -341,8 +340,8 @@ class WeChatDecryptorV2:
         packages = self.get_all_packages()
 
         if not packages:
-            print(f"\n❌ 未找到任何小程序包")
-            print(f"   请确保已在PC微信中打开过小程序")
+            print("\n❌ 未找到任何小程序包")
+            print("   请确保已在PC微信中打开过小程序")
             print(f"   缓存目录: {self.applet_dir}")
             return [], []
 
@@ -442,7 +441,7 @@ class WeChatDecryptorV2:
             for w in app.windows():
                 try:
                     w.send_message(WM_CLOSE)
-                except:
+                except Exception:
                     pass
         except Exception as e:
             logging.debug(f"关闭时出错: {e}")
@@ -471,10 +470,10 @@ class WeChatDecryptorV2:
             print(f"\n❌ 解密失败的小程序 ({len(self.failed)} 个):")
             for appid in self.failed:
                 print(f"   • {appid}")
-            print(f"\n💡 提示: 失败可能原因:")
-            print(f"   1. 微信版本不兼容")
-            print(f"   2. 小程序未在微信中访问过")
-            print(f"   3. 需要管理员权限运行")
+            print("\n💡 提示: 失败可能原因:")
+            print("   1. 微信版本不兼容")
+            print("   2. 小程序未在微信中访问过")
+            print("   3. 需要管理员权限运行")
 
         print(f"\n📁 输出目录: {self.output_dir}")
         print(f"📁 调试截图: {self.debug_dir}" if self.debug_screenshots else "")

@@ -18,7 +18,6 @@ PC微信小程序批量解包脚本
 """
 
 import os
-import sys
 import glob
 import argparse
 from pathlib import Path
@@ -162,7 +161,7 @@ class WeChatUnpacker:
         try:
             count = sum(1 for _ in os.walk(directory) for _ in _)
             return count
-        except:
+        except Exception:
             return 0
 
     def get_app_info(self, app_dir):
@@ -178,7 +177,7 @@ class WeChatUnpacker:
                     info['name'] = data.get('appname', data.get('projectname', '未知'))
                     info['pages'] = len(data.get('pages', []))
                     info['subpackages'] = len(data.get('subpackages', []))
-            except:
+            except Exception:
                 pass
 
         # 尝试读取 app.js 获取更多信息
@@ -189,7 +188,7 @@ class WeChatUnpacker:
                     content = f.read()
                     info['hasApp'] = 'App({' in content
                     info['size'] = len(content)
-            except:
+            except Exception:
                 pass
 
         return info
@@ -224,7 +223,7 @@ class WeChatUnpacker:
             print(f"   请在 {self.unpacker_dir} 目录运行: npm install")
             return [], []
 
-        print(f"✅ 依赖检查通过")
+        print("✅ 依赖检查通过")
 
         # 准备工作
         self.ensure_dir(self.output_dir)
@@ -233,8 +232,8 @@ class WeChatUnpacker:
         packages = self.get_decrypted_packages()
 
         if not packages:
-            print(f"\n❌ 未找到已解密的小程序包")
-            print(f"   请先运行解密脚本: python decrypt/auto_decrypt_gui.py")
+            print("\n❌ 未找到已解密的小程序包")
+            print("   请先运行解密脚本: python decrypt/auto_decrypt_gui.py")
             print(f"   搜索目录: {self.input_dir}")
             return [], []
 
@@ -306,7 +305,7 @@ class WeChatUnpacker:
         print(f"失败: {len(self.failed)}/{total}")
 
         if self.success:
-            print(f"\n✅ 成功解包的小程序:")
+            print("\n✅ 成功解包的小程序:")
             for appid, count, info in self.success:
                 name = info.get('name', '未知')
                 pages = info.get('pages', 0)
@@ -314,7 +313,7 @@ class WeChatUnpacker:
                 print(f"     名称: {name}, 页面数: {pages}, 文件数: {count}")
 
         if self.failed:
-            print(f"\n❌ 解包失败的小程序:")
+            print("\n❌ 解包失败的小程序:")
             for appid, error in self.failed:
                 print(f"   • {appid}: {error[:60]}")
 

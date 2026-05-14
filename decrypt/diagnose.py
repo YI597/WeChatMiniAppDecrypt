@@ -14,8 +14,6 @@ PC微信小程序 - 界面访问诊断工具 v1.0
 """
 
 import os
-import sys
-import time
 import subprocess
 from pathlib import Path
 
@@ -114,7 +112,7 @@ def check_pywinauto():
         # 检查是否支持win32后端
         try:
             from pywinauto import Application
-            app = Application(backend='win32')
+            Application(backend='win32')
             print("  ✅ win32 后端可用")
             return True
         except Exception as e:
@@ -140,7 +138,7 @@ def diagnose_window_elements():
             app = Application(backend='win32')
             app.connect(title='PC微信小程序一键解密 By:代码果')
             print("  ✅ 已连接到 UnpackMiniApp 窗口")
-        except:
+        except Exception:
             print("  ⚠️  UnpackMiniApp 未运行 (这是正常的，如果还没启动)")
             print("\n  💡 请手动启动 UnpackMiniApp.exe 然后再诊断")
             return None
@@ -155,12 +153,13 @@ def diagnose_window_elements():
                 try:
                     ctrl_type = child.class_name()
                     title = child.window_text()[:30] if child.window_text() else ""
-                    print(f"    {i+1}. [{ctrl_type}] {title}")
-                except:
+                    print(f"    {i + 1}. [{ctrl_type}] {title}")
+                except Exception:
                     pass
 
             if len(children) > 10:
-                print(f"    ... 还有 {len(children)-10} 个控件")
+                remaining = len(children) - 10
+                print(f"    ... 还有 {remaining} 个控件")
 
         except Exception as e:
             print(f"  ❌ 枚举控件失败: {e}")
@@ -182,7 +181,7 @@ def check_permissions():
             f.write("test")
         os.remove(test_file)
         print("  ✅ 脚本目录有写权限")
-    except:
+    except Exception:
         print("  ⚠️  脚本目录可能没有写权限")
         print("     考虑以管理员身份运行")
 
@@ -194,7 +193,7 @@ def check_permissions():
             f.write("test")
         os.remove(test_file)
         print("  ✅ 解密目录有写权限")
-    except:
+    except Exception:
         print("  ⚠️  解密目录可能没有写权限")
 
 
