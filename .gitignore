@@ -54,3 +54,13 @@ decrypt/*.zip
 *.log
 temp/
 tmp/
+
+# Debug files
+decrypt/debug/
+decrypt/logs/
+
+# GitHub token (security)
+.github_token
+
+# Local config
+config.local.json

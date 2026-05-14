@@ -1,8 +1,11 @@
 # PC微信小程序解密工具使用说明
 
+> ⚠️ **推荐使用 v2.0 优化版**: `auto_decrypt_gui_v2.py` - 解决"访问小程序界面"问题
+
 ## 目录
 
 - [简介](#简介)
+- [版本对比](#版本对比)
 - [工作原理](#工作原理)
 - [前置要求](#前置要求)
 - [安装步骤](#安装步骤)
@@ -12,7 +15,7 @@
 
 ## 简介
 
-`auto_decrypt_gui.py` 是一款 PC 微信小程序批量解密工具，通过 GUI 自动化方式绕过微信小程序的 wxid 加密限制。
+PC 微信小程序批量解密工具，通过 GUI 自动化方式绕过微信小程序的 wxid 加密限制。
 
 ### 核心特性
 
@@ -20,6 +23,21 @@
 - 🔓 **绕过wxid限制** - 使用 GUI 工具自动处理 wxid 问题
 - 📊 **详细日志** - 实时显示解密进度和结果
 - ✅ **结果验证** - 自动验证解密后的文件格式
+
+## 版本对比
+
+| 特性 | v1.0 (标准版) | v2.0 (优化版) |
+|------|---------------|---------------|
+| 文件 | `auto_decrypt_gui.py` | `auto_decrypt_gui_v2.py` |
+| 重试机制 | ❌ | ✅ 3次 |
+| 智能延迟 | ❌ | ✅ |
+| 截图调试 | ❌ | ✅ `--debug` |
+| 详细日志 | ❌ | ✅ |
+| 错误恢复 | ❌ | ✅ |
+| 跳过已解密 | ❌ | ✅ |
+| 诊断工具 | ❌ | ✅ `diagnose.py` |
+
+**推荐使用 v2.0**，特别是遇到"访问小程序界面"问题时。
 
 ## 工作原理
 
@@ -124,26 +142,40 @@ python decrypt/auto_decrypt_gui.py --help
 
 ## 使用方法
 
-### 基本用法
+### 推荐用法 (v2.0)
 
 ```bash
-# 在项目根目录执行
-python decrypt/auto_decrypt_gui.py
+# 1. 先诊断问题
+cd decrypt
+python diagnose.py
+
+# 2. 使用优化版解密
+python auto_decrypt_gui_v2.py --debug
 ```
 
-### 高级用法
+### v2.0 高级用法
 
 ```bash
-# 指定小程序缓存目录
-python decrypt/auto_decrypt_gui.py -a "C:\Users\xxx\Documents\WeChat Files\Applet"
+# 启用调试截图
+python auto_decrypt_gui_v2.py --debug
 
-# 指定输出目录
-python decrypt/auto_decrypt_gui.py -o "D:\my_decrypted"
+# 自定义重试次数
+python auto_decrypt_gui_v2.py --retries 5
 
-# 指定解密工具路径
-python decrypt/auto_decrypt_gui.py -u "D:\tools\UnpackMiniApp.exe"
+# 指定参数
+python auto_decrypt_gui_v2.py -a "C:\路径" -o "D:\输出" -u "D:\工具.exe"
 
 # 组合使用
+python auto_decrypt_gui_v2.py --debug --retries 5 -o "D:\output"
+```
+
+### 标准版用法 (v1.0)
+
+```bash
+# 基本用法
+python decrypt/auto_decrypt_gui.py
+
+# 高级用法
 python decrypt/auto_decrypt_gui.py -a "C:\路径" -o "D:\输出" -u "D:\工具.exe"
 ```
 
@@ -182,6 +214,21 @@ python decrypt/auto_decrypt_gui.py -a "C:\路径" -o "D:\输出" -u "D:\工具.e
    ```
 
 ## 常见问题
+
+### Q0: 遇到"访问小程序界面"问题？
+
+**A**: 这是最常见的问题，使用 v2.0 优化版解决：
+
+```bash
+# 步骤1: 诊断
+cd decrypt
+python diagnose.py
+
+# 步骤2: 使用优化版
+python auto_decrypt_gui_v2.py --debug
+```
+
+如果仍有问题，查看 [运行问题与注意事项](../docs/运行问题与注意事项.md)
 
 ### Q1: 解密工具无法启动？
 
