@@ -3,7 +3,10 @@
 ![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-14+-green.svg)
 ![License](https://img.shields.io/badge/License-GPL--3.0-orange.svg)
-[![Stars](https://img.shields.io/github/stars/error818/WeChatMiniAppDecrypt?style=social)](https://github.com/error818/WeChatMiniAppDecrypt)
+[![CI](https://github.com/YI597/WeChatMiniAppDecrypt/actions/workflows/python-test.yml/badge.svg)](https://github.com/YI597/WeChatMiniAppDecrypt/actions)
+[![Stars](https://img.shields.io/github/stars/YI597/WeChatMiniAppDecrypt?style=social)](https://github.com/YI597/WeChatMiniAppDecrypt)
+[![Issues](https://img.shields.io/github/issues/YI597/WeChatMiniAppDecrypt)](https://github.com/YI597/WeChatMiniAppDecrypt/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/YI597/WeChatMiniAppDecrypt)](https://github.com/YI597/WeChatMiniAppDecrypt/commits)
 
 一套完整的PC微信小程序解密与解包工具，支持GUI自动化批量处理。
 
@@ -86,7 +89,7 @@ WeChatMiniAppDecrypt/
 
 1. **克隆仓库**
 ```bash
-git clone https://github.com/error818/WeChatMiniAppDecrypt.git
+git clone https://github.com/YI597/WeChatMiniAppDecrypt.git
 cd WeChatMiniAppDecrypt
 ```
 
