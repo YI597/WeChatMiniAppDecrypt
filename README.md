@@ -41,7 +41,9 @@
 ```
 WeChatMiniAppDecrypt/
 ├── decrypt/                          # 解密相关工具
-│   ├── auto_decrypt_gui.py           # GUI自动化批量解密脚本
+│   ├── auto_decrypt_gui.py           # GUI自动化批量解密脚本 (v1.0)
+│   ├── auto_decrypt_gui_v2.py        # 优化版解密脚本 (v2.0) ⚠️推荐
+│   ├── diagnose.py                   # 界面访问问题诊断工具 🆕
 │   ├── UnpackMiniApp.exe             # 解密工具 (需单独下载)
 │   └── README.md                      # 解密工具使用说明
 │
@@ -59,7 +61,8 @@ WeChatMiniAppDecrypt/
 ├── docs/                             # 文档
 │   ├── 完整使用指南.md
 │   ├── 常见问题FAQ.md
-│   └── 技术原理说明.md
+│   ├── 技术原理说明.md
+│   └── 运行问题与注意事项.md          # 🆕 界面问题与解决方案
 │
 ├── examples/                         # 示例
 │   └── 示例截图/
@@ -105,18 +108,33 @@ cd ../..
 
 ### 使用方法
 
-#### 方法一：一键自动解密+解包
+#### 方法一：诊断并修复问题 (推荐)
+
+如果遇到"访问小程序界面"问题，先运行诊断工具：
 
 ```bash
-# Windows
-python decrypt/auto_decrypt_gui.py
-python unpack/auto_unpack.py
+# 诊断问题
+cd decrypt
+python diagnose.py
 
-# Linux (需要GUI环境)
-python decrypt/auto_decrypt_gui.py
+# 根据诊断结果修复后，使用优化版
+python auto_decrypt_gui_v2.py --debug
 ```
 
-#### 方法二：手动分步操作
+#### 方法二：快速自动解密+解包
+
+```bash
+# Windows - 优化版 (推荐)
+python decrypt/auto_decrypt_gui_v2.py --debug
+
+# Windows - 标准版
+python decrypt/auto_decrypt_gui.py
+
+# Linux (需要GUI环境)
+python decrypt/auto_decrypt_gui_v2.py
+```
+
+#### 方法三：手动分步操作
 
 1. **查找小程序缓存位置**
 ```bash
@@ -146,7 +164,39 @@ python unpack/auto_unpack.py
 
 ## 核心工具说明
 
-### auto_decrypt_gui.py
+### auto_decrypt_gui_v2.py (优化版 v2.0) ⚠️推荐
+
+**解决"访问小程序界面"问题的新版本**，主要优化：
+
+- 🔄 **智能重试机制** - 失败自动重试3次
+- ⏱️ **动态延迟** - 根据界面响应自动调整等待时间
+- 📷 **截图调试** - 保存操作截图便于排查问题
+- 📝 **详细日志** - 完整的操作记录和错误追踪
+- 🛡️ **错误恢复** - 单个失败不影响整体流程
+
+```bash
+# 推荐命令
+python decrypt/auto_decrypt_gui_v2.py --debug
+
+# 自定义参数
+python decrypt/auto_decrypt_gui_v2.py -o D:\output --retries 5
+```
+
+### diagnose.py (诊断工具)
+
+专门诊断界面访问问题：
+
+- ✅ 检查微信客户端状态
+- ✅ 检查UnpackMiniApp.exe
+- ✅ 枚举窗口控件元素
+- ✅ 提供修复建议
+
+```bash
+cd decrypt
+python diagnose.py
+```
+
+### auto_decrypt_gui.py (标准版 v1.0)
 
 GUI自动化批量解密脚本，核心功能：
 
@@ -270,6 +320,15 @@ PC版微信小程序使用AES-CBC + XOR双重加密：
 - [pywinauto](https://github.com/pywinauto/pywinauto) - Python Windows GUI自动化
 
 ## 更新日志
+
+### v2.0.0 (2026-05-14)
+- 🆕 **新增 auto_decrypt_gui_v2.py** - 优化版解密脚本，解决界面访问问题
+- 🆕 **新增 diagnose.py** - 界面访问问题诊断工具
+- 🆕 **新增 docs/运行问题与注意事项.md** - 问题汇总与解决方案
+- 🔄 重试机制 (3次)
+- 🔄 智能延迟等待
+- 🔄 截图调试功能
+- 🔄 详细日志系统
 
 ### v1.0.0 (2024-05-14)
 - 🎉 初始版本发布
